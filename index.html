@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Library Management System</h1>
+            <p>Real-World Relational Operations Simulated in the Browser</p>
+        </header>
+
+        <section class="stats-panel">
+            <div class="card">
+                <h3>Total Books</h3>
+                <p id="stat-total-books">0</p>
+            </div>
+            <div class="card">
+                <h3>Active Members</h3>
+                <p id="stat-total-members">0</p>
+            </div>
+            <div class="card">
+                <h3>Avg Book Price</h3>
+                <p id="stat-avg-price">$0.00</p>
+            </div>
+        </section>
+
+        <main class="dashboard-grid">
+            <section class="panel controls">
+                <h2>⚡ Stored Procedures & Actions</h2>
+                
+                <div class="form-group" style="border-left-color: #22c55e;">
+                    <h3>Insert New Book (INSERT INTO Query)</h3>
+                    <div class="input-row" style="flex-direction: column; gap: 0.5rem;">
+                        <input type="text" id="insert-title" placeholder="Book Title" style="padding: 0.6rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-primary); color: var(--text-main);">
+                        <input type="text" id="insert-author" placeholder="Author Name" style="padding: 0.6rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-primary); color: var(--text-main);">
+                        
+                        <div style="display: flex; gap: 0.5rem;">
+                            <select id="insert-category">
+                                <option value="Fiction">Fiction</option>
+                                <option value="Technical">Technical</option>
+                                <option value="Management">Management</option>
+                            </select>
+                            <input type="number" id="insert-price" placeholder="Price ($)" style="width: 100px; padding: 0.6rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-primary); color: var(--text-main);">
+                            <button onclick="executeInsertBook()" style="background: #22c55e; color: var(--bg-primary);">Run Insert</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <h3>Issue a Book</h3>
+                    <div class="input-row">
+                        <select id="issue-member-select"></select>
+                        <select id="issue-book-select"></select>
+                        <button onclick="executeIssueBook()">Run Procedure</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <h3>Calculate Overdue Fine</h3>
+                    <div class="input-row">
+                        <select id="fine-issue-select"></select>
+                        <button onclick="executeCalculateFine()">Run Procedure</button>
+                    </div>
+                </div>
+
+                <div class="form-group" style="border-left-color: #ef4444;">
+                    <h3>Delete a Book (DELETE Query)</h3>
+                    <div class="input-row">
+                        <select id="delete-book-select"></select>
+                        <button onclick="executeDeleteBook()" style="background: #ef4444; color: white;">Run Delete</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <h3>Execute SQL Lab Queries</h3>
+                    <select id="query-dropdown" onchange="runSelectedQuery()">
+                        <option value="q1">1. Retrieve all books</option>
+                        <option value="q2">2. Display books by specific author (J.K. Rowling)</option>
+                        <option value="q3">3. Display issue & member details (INNER JOIN)</option>
+                        <option value="q4">4. Display issue, member, & book details (3-way JOIN)</option>
+                        <option value="q5">5. Count books in each category (GROUP BY)</option>
+                        <option value="q6">6. Categories having > 50 books (HAVING Simulation)</option>
+                        <option value="q7">7. Books price > average price (Subquery)</option>
+                        <option value="q8">8. Members who borrowed more than Member M02 (Correlated Subquery)</option>
+                        <option value="q9">9. Display all books including unissued (LEFT JOIN)</option>
+                        <option value="q10">10. Books never issued (NOT EXISTS)</option>
+                    </select>
+                </div>
+
+                <button class="btn-reset" onclick="resetDatabase()">🔄 Reset To Factory Data</button>
+            </section>
+
+            <section class="panel results">
+                <div class="results-header">
+                    <h2>📊 Query Results Window</h2>
+                    <span id="query-title" class="badge">No Query Run Yet</span>
+                </div>
+                <div class="table-container">
+                    <table id="results-table">
+                        <thead>
+                            <tr id="table-headers">
+                                <th>Select a query or execute an action to view records.</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            </tbody>
+                    </table>
+                </div>
+                <div class="system-logs">
+                    <h4>⚙️ System Triggers & Procedure ConsoleLogs:</h4>
+                    <div id="log-output">System initialized... Ready.</div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
